@@ -1,363 +1,521 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>YourFootprint</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
-    <link href="style.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://use.typekit.net/afn4cft.css">
-    
-    <!-- MS clarity -->    
-    <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "eg6uj171ri");
-    </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YourFootprint</title>
+<meta name="description" content="A CO2e measurement and trading platform for farmers, forestry bodies, NGOs, businesses and governments — built on the Green House Gas Protocol.">
 
+<!-- Open Graph / WhatsApp, LinkedIn, Facebook link previews -->
+<link rel="canonical" href="https://www.yourfootprint.zm/">
+<link rel="alternate" hreflang="en-gb" href="https://www.yourfootprint.uk/">
+<link rel="alternate" hreflang="en-zm" href="https://www.yourfootprint.zm/">
+<link rel="alternate" hreflang="x-default" href="https://www.yourfootprint.uk/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.yourfootprint.zm/">
+<meta property="og:title" content="YourFootprint — Make sustainability pay for itself.">
+<meta property="og:description" content="A CO2e measurement and trading platform for farmers, forestry bodies, NGOs, businesses and governments — built on the Green House Gas Protocol.">
+<meta property="og:image" content="https://www.yourfootprint.zm/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="YourFootprint">
+
+<!-- Twitter/X card (also used as a fallback by some crawlers) -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="YourFootprint — Make sustainability pay for itself.">
+<meta name="twitter:description" content="A CO2e measurement and trading platform for farmers, forestry bodies, NGOs, businesses and governments — built on the Green House Gas Protocol.">
+<meta name="twitter:image" content="https://www.yourfootprint.zm/assets/og-image.jpg">
+
+<link rel="stylesheet" href="https://use.typekit.net/afn4cft.css">
+<style>
+  /*
+    Palette and type roles below are taken from the confirmed Omega
+    Document (Your-Footprint-Omega-Complete-Draft-v3.pdf, §02/§07/§08):
+    Brand Orange #f17515, Leaf Green Dark/Mid/Light #5aa946/#8fc747/#a8d053,
+    International Blue/Green #2294df/#a1e366, and the five My Footprint
+    status colours. Headline role = Myriad Pro Semibold SemiCondensed,
+    body role = Myriad Pro Regular (both via the site's existing Typekit
+    kit), matching what index.html already loads.
+  */
+  :root{
+    --orange:#f17515;
+    --green-dark:#5aa946;
+    --green-mid:#8fc747;
+    --green-light:#a8d053;
+    --intl-blue:#2294df;
+    --intl-green:#a1e366;
+    --ink:#2b2b2b;
+    --subhead:#424141;
+    --muted:#6b6b6b;
+    --line:#e7e4df;
+    --paper:#faf9f6;
+    --max:1140px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; font-family:"myriad-pro", Arial, Helvetica, sans-serif; color:var(--ink); background:#fff; line-height:1.6; font-size:17px; overflow-wrap:break-word}
+  img{max-width:100%; display:block}
+  a{color:inherit; text-decoration:none}
+  .wrap{max-width:var(--max); margin:auto; padding:0 24px}
+  h1,h2,h3{font-family:"myriad-pro-semi-condensed", Arial, Helvetica, sans-serif; font-weight:700; margin:0; letter-spacing:-.01em}
+
+  /* Hero — background: a restrained golden-hour Scandinavian farm scene,
+     replacing the earlier oversaturated HDR stock photo (Nov 2026 content
+     review). Full-bleed, cover, fixed, with a dark scrim so the logo/type
+     stay legible over it. */
+  .hero{
+    position:relative; padding:96px 0 84px; text-align:center;
+    background-image: linear-gradient(rgba(8,14,10,.62), rgba(8,14,10,.72)), url(./assets/hero-bg-1440.jpg);
+    background-size:cover; background-position:center; background-attachment:fixed;
+  }
+  .hero .logo{width:460px; max-width:84%; margin:0 auto 34px; filter:drop-shadow(0 6px 26px rgba(0,0,0,.45))}
+  .eyebrow{display:block; font-size:.8rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--green-light); margin-bottom:14px}
+  .hero h1{font-size:clamp(30px,4.6vw,48px); max-width:20ch; margin:0 auto 20px; color:#fff; text-shadow:0 2px 18px rgba(0,0,0,.4)}
+  .hero p.lede{color:rgba(255,255,255,.88); font-size:1.18rem; max-width:58ch; margin:0 auto 36px}
+  .scroll-cue{display:inline-block; color:var(--green-light); font-weight:700; font-size:.95rem; letter-spacing:.03em; border-bottom:1px solid rgba(255,255,255,.4); padding-bottom:4px}
+  .scroll-cue:hover{color:#fff; border-color:#fff}
+  .cta-row{display:flex; gap:14px; justify-content:center; flex-wrap:wrap}
+  .btn{display:inline-block; padding:14px 28px; border-radius:8px; font-weight:700; font-size:1rem}
+  .btn-primary{background:var(--orange); color:#fff}
+  .btn-primary:hover{background:#d9630d}
+  .btn-outline{border:1.5px solid var(--line); color:var(--ink)}
+  .btn-outline:hover{border-color:var(--orange); color:var(--orange)}
+
+  /* Region strip — this IS the primary way users reach the platform: each
+     logo is a country-specific CO2e tool. The admin/system login lives
+     separately, further down, since it's a different audience. */
+  .region-strip{background:var(--paper); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:30px 0}
+  .region-strip .label{display:block; text-align:center; font-size:.74rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:10px}
+  .region-strip .region-intro{text-align:center; color:var(--muted); max-width:46ch; margin:0 auto 24px; font-size:.98rem}
+  .region-grid{display:flex; gap:38px; justify-content:center; align-items:center; flex-wrap:wrap}
+  .region-grid a{opacity:.8; transition:opacity .15s}
+  .region-grid a:hover{opacity:1}
+  .region-grid img{height:128px; width:auto}
+
+  /* About — padding now includes the horizontal gutter directly (previously
+     relied on a .wrap this section never had, so text ran edge-to-edge on
+     mobile; fixed Nov 2026). .wrap's own 0 24px gutter is reused, narrowed
+     to 800px for this section's shorter measure. */
+  .about{padding:68px 0}
+  .about .wrap{max-width:800px}
+  .about p{color:var(--subhead); font-size:1.08rem; margin:0 0 18px}
+  .about p:last-child{margin-bottom:0}
+
+  /* Sections */
+  .section{padding:76px 0}
+  .section.alt{background:var(--paper); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .section-label{display:block; text-align:center; font-size:clamp(30px,3.8vw,42px); font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--orange); margin-bottom:14px}
+  .section h2{text-align:center; font-size:clamp(26px,3.2vw,36px); margin-bottom:16px; color:var(--subhead)}
+  .section p.lede{text-align:center; color:var(--muted); max-width:62ch; margin:0 auto 20px; font-size:1.08rem}
+  .section .body-copy{max-width:700px; margin:0 auto 44px}
+  .section .body-copy p{color:var(--subhead); font-size:1.05rem; margin:0 0 16px}
+  .section .body-copy p:last-child{margin-bottom:0}
+
+  .pillars{display:grid; grid-template-columns:repeat(3,1fr); gap:44px; margin-top:12px}
+  .pillar{text-align:center; padding:0 14px}
+  .pillar img{height:110px; margin:0 auto 24px}
+  .pillar h3{font-size:1.2rem; margin-bottom:12px; color:var(--subhead)}
+  .pillar p{color:var(--muted); font-size:1rem; margin:0}
+
+  /* Mobile-first: a single stacked column of divided rows (icon on top,
+     text centered below) — this is the layout that already reads well on
+     narrow screens. The ≥761px override below turns it into a proper
+     multi-column card grid instead of stretching the same thin list across
+     a wide desktop viewport (the "not pleasing on desktop" issue, Nov 2026). */
+  .get-list{max-width:620px; margin:40px auto 0}
+  .get-item{display:flex; flex-direction:column; align-items:center; text-align:center; gap:14px; padding:22px 0; border-top:1px solid var(--line)}
+  .get-item:first-child{border-top:none; padding-top:0}
+  .get-item img{width:104px; height:104px; object-fit:contain; flex-shrink:0}
+  .get-item img.icon-lg{width:107px; height:170px}
+  .get-item img.icon-md{width:170px; height:170px}
+  .get-item p{margin:0; color:var(--subhead); font-size:1.03rem; font-style:italic}
+  .get-item .note{color:var(--orange); font-style:normal; font-weight:700}
+
+  @media (min-width:761px){
+    .get-list{max-width:1040px; display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:28px}
+    .get-item{border-top:none; padding:32px 26px; border:1px solid var(--line); border-radius:14px; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.05)}
+    .get-item:first-child{padding-top:32px}
+  }
+
+  .steps{max-width:680px; margin:40px auto 0}
+  .step{display:flex; gap:22px; padding:18px 0; border-top:1px solid var(--line)}
+  .step:first-child{border-top:none}
+  .step-num{font-family:"myriad-pro-semi-condensed",Arial,sans-serif; font-weight:700; font-size:1.4rem; color:var(--orange); width:36px; flex-shrink:0}
+  .step p{margin:0; color:var(--subhead); font-size:1.03rem}
+  .step strong{color:var(--ink)}
+  .step.highlight{background:var(--orange); color:#fff; border-radius:10px; padding:20px 24px; border-top:none; margin:8px 0}
+  .step.highlight p{color:#fff; font-weight:700; font-size:1.1rem}
+
+  .royalty-table{max-width:460px; margin:34px auto 0; border:1px solid var(--line); border-radius:12px; overflow:hidden}
+  .royalty-row{display:flex; justify-content:space-between; padding:13px 22px; font-size:.98rem; color:var(--subhead); border-top:1px solid var(--line)}
+  .royalty-row:first-child{border-top:none}
+  .royalty-row strong{color:var(--ink)}
+
+  .proof{padding:0}
+  .proof .wrap{display:flex; gap:48px; align-items:center; flex-wrap:wrap; padding:64px 24px}
+  .proof-logo{flex:0 0 440px; max-width:440px}
+  .proof-text{flex:1; min-width:280px}
+  .proof-text .section-label{text-align:left}
+  .proof-text h2{text-align:left; margin-bottom:12px}
+  .proof-text p{color:var(--muted); margin:0 0 20px; font-size:1.05rem}
+
+  /* CTA band — this is the YFPCloud environment's own background image
+     (staging.yfpcloud.yourfootprint.uk theming), shown near-undimmed since
+     it represents YFPCloud itself, not the YFP calculation tool above.
+     This section is specifically staff/admin sign-in — a separate
+     audience from the regional tool users, so the photo carries full
+     brightness and only the text sits on a dark panel for contrast. */
+  .cta-band{
+    text-align:center; padding:96px 0; color:#fff; position:relative;
+    background-image: url(./assets/yfpcloud-bg-1600.jpg);
+    background-size:cover; background-position:center; background-attachment:fixed;
+  }
+  .cta-band .panel{display:inline-block; max-width:620px; background:rgba(10,8,2,.46); border-radius:16px; padding:40px 48px}
+  .cta-band h2{color:#fff; margin-bottom:14px}
+  .cta-band p{color:rgba(255,255,255,.85); margin:0 0 30px; font-size:1.05rem}
+  .cta-band p a{color:var(--orange); text-decoration:underline}
+  .cta-band .btn-outline{border-color:rgba(255,255,255,.35); color:#fff}
+  .cta-band .btn-outline:hover{border-color:var(--orange); color:var(--orange)}
+
+  footer{padding:40px 0; text-align:center; color:var(--muted); font-size:.9rem}
+  footer a{color:var(--orange)}
+  footer .powered-by{margin-top:24px; padding-top:16px; border-top:1px solid var(--line); display:flex; align-items:center; justify-content:center; gap:10px; font-size:.82rem; color:var(--muted)}
+  footer .powered-by a{display:inline-flex; align-items:center; gap:8px; color:var(--muted); text-decoration:none}
+  footer .powered-by a span{text-decoration:underline}
+  footer .powered-by img{height:20px; width:auto; background:#fff; border-radius:3px; padding:2px 4px}
+
+  .divider-leaf{display:flex; justify-content:center; gap:8px; margin:0 0 36px}
+  .divider-leaf span{width:8px; height:8px; border-radius:50%}
+  .divider-leaf span:nth-child(1){background:var(--green-dark)}
+  .divider-leaf span:nth-child(2){background:var(--green-mid)}
+  .divider-leaf span:nth-child(3){background:var(--green-light)}
+
+  /* Language switcher — same pill-button/panel pattern as the region
+     switcher already live on the regional CO2e tools (e.g. the top-right
+     control at ug-co2e.…/login), repurposed here to swap page text via
+     data-i18n instead of navigating to another domain. Fixed position so
+     it stays reachable while scrolling the long landing page; its own
+     opaque white panel + shadow keep it legible over both the dark hero
+     photo and the white sections below. */
+  .lang-switch{position:fixed; top:20px; right:20px; z-index:80; font-size:1rem; display:flex; align-items:center; gap:10px}
+  /* Demo pill — sits left of the language pill (also in RTL), same pill look; links to the clickable app demo in ./demo/ */
+  html[dir=rtl] .lang-switch{flex-direction:row-reverse}
+  .demo-pill{display:flex; align-items:center; background:#fff; border:1px solid var(--line); border-radius:999px; padding:9px 16px; font-weight:700; font-size:.85rem; color:var(--ink); box-shadow:0 4px 18px rgba(0,0,0,.22); text-decoration:none; font-family:inherit; white-space:nowrap; line-height:normal; align-self:stretch}
+  .demo-pill:hover{background:var(--paper)}
+  .lang-switch-btn{display:flex; align-items:center; gap:7px; background:#fff; border:1px solid var(--line); border-radius:999px; padding:9px 16px; font-weight:700; font-size:.85rem; color:var(--ink); box-shadow:0 4px 18px rgba(0,0,0,.22); cursor:pointer; font-family:inherit}
+  .lang-switch-btn .flag{width:19px; height:14px; border-radius:2px; box-shadow:0 0 0 1px rgba(0,0,0,.12); object-fit:cover; flex-shrink:0}
+  .lang-switch-btn .chev{font-size:.6rem; color:var(--muted); transition:transform .15s; margin-left:1px}
+  .lang-switch.open .lang-switch-btn .chev{transform:rotate(180deg)}
+  .lang-panel{position:absolute; top:calc(100% + 10px); right:0; width:290px; max-width:calc(100vw - 24px); background:#fff; border-radius:14px; box-shadow:0 16px 44px rgba(0,0,0,.24); border:1px solid var(--line); padding:14px 0; display:none; max-height:72vh; overflow-y:auto}
+  .lang-switch.open .lang-panel{display:block}
+  .lang-panel-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:0 18px 10px; margin-bottom:6px; border-bottom:1px solid var(--line)}
+  .lang-panel-head .ttl{font-size:.68rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+  .lang-panel-head .count{font-size:.72rem; color:var(--muted); white-space:nowrap}
+  .lang-row{display:flex; align-items:center; gap:12px; width:100%; padding:9px 18px; background:none; border:0; text-align:left; cursor:pointer; font-family:inherit}
+  .lang-row:hover{background:var(--paper)}
+  .lang-row .flag{width:24px; height:18px; border-radius:2px; box-shadow:0 0 0 1px rgba(0,0,0,.12); object-fit:cover; flex-shrink:0}
+  .lang-row .names{flex:1; min-width:0}
+  .lang-row .native{display:block; font-size:.95rem; font-weight:700; color:var(--ink)}
+  .lang-row .english{display:block; font-size:.76rem; color:var(--muted)}
+  .lang-row .active-badge{font-size:.66rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--green-dark); white-space:nowrap}
+  .lang-row.active{background:rgba(90,169,70,.08)}
+  .lang-row .caret{color:var(--muted); font-size:.95rem; flex-shrink:0}
+
+  @media (max-width:760px){
+    /* Phone-sized background photos (low-bandwidth markets) */
+    .hero{background-image: linear-gradient(rgba(8,14,10,.62), rgba(8,14,10,.72)), url(./assets/hero-bg-1000.jpg)}
+    .cta-band{background-image: url(./assets/yfpcloud-bg-1000.jpg)}
+    .pillars{grid-template-columns:1fr; gap:48px}
+    .proof .wrap{flex-direction:column; text-align:center}
+    .proof-text .section-label, .proof-text h2{text-align:center}
+    .proof-logo{flex-basis:auto; max-width:280px}
+    .hero, .cta-band{background-attachment:scroll}
+    .hero .logo{width:280px}
+    .cta-band .panel{padding:28px 24px}
+    .lang-switch{top:14px; right:14px}
+    .lang-switch-btn{padding:7px 12px; font-size:.8rem}
+    .demo-pill{padding:7px 12px; font-size:.8rem}
+  }
+</style>
 </head>
-
 <body>
 
-    <!-- Main container -->
-    <div class="container">
+  <!-- Language switcher — reuses the look of the region-switcher already
+       live on the regional CO2e tools; wired below to swap data-i18n
+       text via translations.js instead of navigating anywhere. -->
+  <div class="lang-switch" id="langSwitch">
+    <button class="lang-switch-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false">
+      <img class="flag" id="langBtnFlag" src="./assets/flags/gb.svg" alt="">
+      <span id="langBtnCode">EN</span>
+      <span class="chev">▾</span>
+    </button>
+    <div class="lang-panel" id="langPanel" role="menu" aria-label="Choose language">
+      <div class="lang-panel-head">
+        <span class="ttl">YourFootprint in</span>
+        <span class="count" id="langCount"></span>
+      </div>
+      <div id="langList"></div>
+    </div>
+  </div>
 
-        <!-- Top Image - Orange Logo -->
-        <div class="row d-flex">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <img class="logo" src="./assets/Full Logo YFP int.png" alt="YourFootprint">
+      <h1 data-i18n="hero.h1">Make sustainability pay for itself.</h1>
+      <p class="lede" data-i18n="hero.lede">A CO2e measurement and trading platform for farmers, businesses and the people buying from them — built on the Green House Gas Protocol.</p>
+      <a class="scroll-cue" href="#regions" data-i18n="hero.scrollCue">Choose your region to get started ↓</a>
+    </div>
+  </section>
 
-            <div class="col">
-                <img src="./assets/orangelogo.svg"></img>
-            </div>
+  <!-- Region strip — the real entry point for users: each logo is a
+       country-specific CO2e tool, not a generic flag. -->
+  <div class="region-strip" id="regions">
+    <span class="label" data-i18n="regions.label">Choose your region</span>
+    <p class="region-intro" data-i18n="regions.intro">Select your country below to access the YourFootprint CO2e tool — this is how most people log in.</p>
+    <div class="region-grid">
+      <a href="https://zm-co2e.dev.yourfootprint.uk" target="_blank"><img src="./assets/YFP Zambia.png" alt="Zambia"></a>
+      <a href="https://www.yourfootprint.uk/"><img src="./assets/YFP International.png" alt="International"></a>
+    </div>
+  </div>
 
+  <!-- About -->
+  <section class="about">
+    <div class="wrap">
+      <p data-i18n="about.p1">Your Footprint Ltd. started as a single Danish farm trying to prove that sustainable agriculture could also be profitable. Five years on, that proof has grown into a platform now live across Scandinavia, Europe, Asia and Africa — built on the Green House Gas Protocol (GHGP) and the UN's REDD+ framework for forestry and woodland carbon, exceeding government expectations on CO2e modelling.</p>
+      <p data-i18n="about.p2">Civil society has spent decades proving sustainable practice is the right thing to do. We've proven it's also feasible — closing the gap between people, planet and profit that triple bottom line economics has never been able to close on its own.</p>
+      <p data-i18n="about.p3">We're developing machine learning and neural-network modelling on a vector-space database, to make our CO2e measurement sharper and more predictive over time. All our data is academically validated by one of our internationally accredited university partners.</p>
+      <p data-i18n="about.p4">Farmers use our tool to measure, farm and trade CO2e as a resource, turning better land management into real income. Companies use the same platform to calculate their Scope&nbsp;3 footprint and buy verified CO2e credits to become certified carbon neutral.</p>
+      <p style="text-align:center; font-style:italic; margin-top:28px;"><span data-i18n="about.contact">For more information, contact</span> <a href="mailto:admin@yourfootprint.uk" style="color:var(--orange); font-weight:700;">admin@yourfootprint.uk</a></p>
+    </div>
+  </section>
+
+  <!-- Proof -->
+  <div class="section alt proof">
+    <div class="wrap">
+      <a class="proof-logo" href="http://www.staalbaek.dk" target="_blank"><img src="./assets/staalbaeklogo-800.webp" alt="Stålbæk Gård"></a>
+      <div class="proof-text">
+        <span class="section-label" data-i18n="proof.label">Real-World Data</span>
+        <h2 data-i18n="proof.h2">Visit our farm for real-world data.</h2>
+        <p data-i18n="proof.p">Before we ask anyone else to use this, we run it ourselves — our tool is built and tested on Stålbæk Gård, our own working farm in Denmark.</p>
+        <a class="btn btn-outline" href="http://www.staalbaek.dk" target="_blank" data-i18n="proof.btn">Visit Stålbæk Gård</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Independent Farmers & Agricultural Cooperatives -->
+  <section class="section">
+    <div class="wrap">
+      <div class="divider-leaf"><span></span><span></span><span></span></div>
+      <span class="section-label" data-i18n="farmers.label">Independent Farmers &amp; Agricultural Cooperatives</span>
+      <h2 data-i18n="farmers.h2">A complete sustainability ecosystem for your farm.</h2>
+      <div class="body-copy">
+        <p style="text-align:center;" data-i18n="farmers.intro">Looking for a way to reduce your CO2e footprint, cut production costs and open a new revenue line? This is built for working farms and cooperatives — not hobbyists.</p>
+      </div>
+      <p class="lede" style="margin-bottom:4px;"><span data-i18n="common.whatDo">What do</span> <strong style="color:var(--orange); font-style:normal;" data-i18n="farmers.ledeTerm">farmers and cooperatives</strong> <span data-i18n="common.getUsing">get using YourFootprint?</span></p>
+      <div class="get-list">
+        <div class="get-item"><img src="./assets/weight.svg" alt=""><p data-i18n="farmers.item1">A full overview of your farm's CO2e status.</p></div>
+        <div class="get-item"><img src="./assets/exchange-leaf.svg" alt=""><p data-i18n="farmers.item2">Direct access to CBAM-compliant CO2e credit trading.</p></div>
+        <div class="get-item"><img src="./assets/shield-check.svg" alt=""><p data-i18n="farmers.item3">Full ownership and control of your own farm data, shared only on your terms.</p></div>
+        <div class="get-item"><img class="icon-md" src="./assets/boxy.svg" alt=""><p><span data-i18n="farmers.item4">Sustainability accounting built for the long term.</span> <span class="note" data-i18n="farmers.item4note">**This section requires a monthly subscription</span></p></div>
+        <div class="get-item"><img src="./assets/redd-plus.svg" alt=""><p data-i18n="farmers.item5">If your farm includes managed woodland, REDD+-aligned reporting lets you bring that forest carbon into your CO2e position alongside your farmed land.</p></div>
+        <div class="get-item"><img src="./assets/ml-validated.svg" alt=""><p data-i18n="farmers.item6">Every measurement runs through our machine-learning CO2e models, validated by independent university partners — so your numbers hold up to scrutiny.</p></div>
+      </div>
+      <p class="lede" style="margin-top:36px;" data-i18n="farmers.closing">After taking the YF Questionnaire, you can start using the benefits of the tool.</p>
+    </div>
+  </section>
+
+  <!-- Manufacturing & Upstream SMEs -->
+  <section class="section alt">
+    <div class="wrap">
+      <span class="section-label" data-i18n="sme.label">Manufacturing &amp; Upstream SMEs</span>
+      <h2 data-i18n="sme.h2">Scope 1, 2 and 3 carbon audits — without the compliance headache.</h2>
+      <div class="body-copy">
+        <p style="text-align:center;" data-i18n="sme.intro">Net Zero legislation and CBAM taxation are closing in on manufacturers and upstream suppliers across the global supply chain. Upload your operational data and your bookkeeper or CFO can generate a fully certified Scope&nbsp;1, 2 or 3 carbon audit — then buy the CBAM-compliant CO2e credits you need directly through the platform.</p>
+      </div>
+      <p class="lede" style="margin-bottom:4px;"><span data-i18n="common.whatDo">What do</span> <strong style="color:var(--orange); font-style:normal;" data-i18n="sme.ledeTerm">manufacturers and upstream SMEs</strong> <span data-i18n="common.getUsing">get using YourFootprint?</span></p>
+      <div class="get-list">
+        <div class="get-item"><img src="./assets/company.svg" alt=""><p data-i18n="sme.item1">Scope 1, 2 and 3 carbon audits, generated directly from your own operational data.</p></div>
+        <div class="get-item"><img src="./assets/credit-cart.svg" alt=""><p data-i18n="sme.item2">CBAM-compliant CO2e credits, purchased directly through the platform.</p></div>
+        <div class="get-item"><img src="./assets/comp-whole.svg" alt=""><p data-i18n="sme.item3">Sustainability branding.</p></div>
+        <div class="get-item"><img src="./assets/orangelogo.svg" alt=""><p data-i18n="sme.item4">A certified CO2e-neutral status you can market.</p></div>
+        <div class="get-item"><img src="./assets/report-doc.svg" alt=""><p data-i18n="sme.item5">Audit reports exported ready for regulators, customers or lenders.</p></div>
+        <div class="get-item"><img src="./assets/ledger.svg" alt=""><p data-i18n="sme.item6">Sustainability accounting built for the long term.</p></div>
+      </div>
+      <p class="lede" style="margin-top:28px;" data-i18n="sme.closing">After completing the questionnaire, you'll be redirected to the results page, with an overview of your audit plus a step-by-step guide to compensating your CO2e emissions and using the trading platform.</p>
+    </div>
+  </section>
+
+  <!-- National & District Forestry Bodies -->
+  <section class="section">
+    <div class="wrap">
+      <span class="section-label" data-i18n="forestry.label">National &amp; District Forestry Bodies</span>
+      <h2 data-i18n="forestry.h2">Turn managed forest into a certified carbon asset — at scale.</h2>
+      <div class="body-copy">
+        <p style="text-align:center;" data-i18n="forestry.intro">National and district forestry bodies are sitting on a carbon asset most carbon markets can't currently price. Our platform gives forestry bodies a comprehensive Scope&nbsp;3 carbon evaluation and certification system, measured to the UN's REDD+ framework, generating CBAM-compliant Certified CO2e Units ready for distribution into recognised domestic and international carbon markets.</p>
+      </div>
+      <p class="lede" style="margin-bottom:4px;"><span data-i18n="common.whatDo">What do</span> <strong style="color:var(--orange); font-style:normal;" data-i18n="forestry.ledeTerm">forestry bodies</strong> <span data-i18n="common.getUsing">get using YourFootprint?</span></p>
+      <div class="get-list">
+        <div class="get-item"><img src="./assets/forest.svg" alt=""><p data-i18n="forestry.item1">A comprehensive Scope 3 carbon evaluation across managed forest land.</p></div>
+        <div class="get-item"><img src="./assets/certificate.svg" alt=""><p data-i18n="forestry.item2">CBAM-compliant Certified CO2e Units, generated and managed directly through the platform.</p></div>
+        <div class="get-item"><img src="./assets/network-distribution.svg" alt=""><p data-i18n="forestry.item3">Distribution into recognised domestic and international carbon markets.</p></div>
+        <div class="get-item"><img src="./assets/ledger.svg" alt=""><p data-i18n="forestry.item4">Sustainability accounting built to international GHG standards.</p></div>
+        <div class="get-item"><img src="./assets/redd-plus.svg" alt=""><p data-i18n="forestry.item5">Your certification work is measured directly against the UN's REDD+ framework, the internationally recognised standard for forest carbon.</p></div>
+        <div class="get-item"><img src="./assets/ml-validated.svg" alt=""><p data-i18n="forestry.item6">Carbon evaluations are generated using our machine-learning models, independently validated by university research partners for accuracy.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- National & International NGOs -->
+  <section class="section alt">
+    <div class="wrap">
+      <span class="section-label" data-i18n="ngos.label">National &amp; International NGOs</span>
+      <h2 data-i18n="ngos.h2">Connect your programmes directly to the farming communities you serve.</h2>
+      <div class="body-copy">
+        <p style="text-align:center;" data-i18n="ngos.intro">Running agricultural or sustainability programmes across a region takes more than good intentions — it takes a way to onboard, support and report on real communities at scale. YourFootprint gives NGOs a complete digital platform for exactly that.</p>
+      </div>
+      <p class="lede" style="margin-bottom:4px;"><span data-i18n="common.whatDo">What do</span> <strong style="color:var(--orange); font-style:normal;" data-i18n="ngos.ledeTerm">NGOs</strong> <span data-i18n="common.getUsing">get using YourFootprint?</span></p>
+      <div class="get-list">
+        <div class="get-item"><img src="./assets/community.svg" alt=""><p data-i18n="ngos.item1">Electronic onboarding for agricultural communities within your region.</p></div>
+        <div class="get-item"><img src="./assets/handshake.svg" alt=""><p data-i18n="ngos.item2">Stakeholder engagement and support tools built for programme delivery.</p></div>
+        <div class="get-item"><img src="./assets/capacity-growth.svg" alt=""><p data-i18n="ngos.item3">Capacity-building resources for the communities you work with.</p></div>
+        <div class="get-item"><img src="./assets/database.svg" alt=""><p data-i18n="ngos.item4">Customised data management, built to your programme's own reporting requirements.</p></div>
+        <div class="get-item"><img src="./assets/redd-plus.svg" alt=""><p data-i18n="ngos.item5">Programmes that touch forestry or land-use change can be reported against the UN's REDD+ framework, giving your funders an internationally recognised benchmark.</p></div>
+        <div class="get-item"><img src="./assets/ml-validated.svg" alt=""><p data-i18n="ngos.item6">All community data feeds into machine-learning CO2e models, independently validated by university research partners, so your impact reporting stands up to donor scrutiny.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- National Governments -->
+  <section class="section">
+    <div class="wrap">
+      <span class="section-label" data-i18n="gov.label">National Governments</span>
+      <h2 data-i18n="gov.h2">A single, secure platform for your agriculture ministry's digital strategy.</h2>
+      <div class="body-copy">
+        <p style="text-align:center;" data-i18n="gov.intro">From long-term agricultural data management to national agro-strategy deployment, YourFootprint gives governments one integrated platform to run sustainability monitoring and policy implementation on — built on data infrastructure that meets NIS-2, the EU's highest cybersecurity standard.</p>
+      </div>
+      <p class="lede" style="margin-bottom:4px;"><span data-i18n="common.whatDo">What do</span> <strong style="color:var(--orange); font-style:normal;" data-i18n="gov.ledeTerm">national governments</strong> <span data-i18n="common.getUsing">get using YourFootprint?</span></p>
+      <div class="get-list">
+        <div class="get-item"><img src="./assets/database.svg" alt=""><p data-i18n="gov.item1">Long-term agricultural data management across the whole sector.</p></div>
+        <div class="get-item"><img src="./assets/policy-checklist.svg" alt=""><p data-i18n="gov.item2">Sustainability monitoring and policy implementation tools.</p></div>
+        <div class="get-item"><img src="./assets/compass-strategy.svg" alt=""><p data-i18n="gov.item3">National agro-strategy deployment, through a single integrated solution.</p></div>
+        <div class="get-item"><img src="./assets/shield-check.svg" alt=""><p data-i18n="gov.item4">Data infrastructure built to NIS-2, the EU's highest cybersecurity standard.</p></div>
+        <div class="get-item"><img src="./assets/redd-plus.svg" alt=""><p data-i18n="gov.item5">National forest-carbon policy can be reported directly against the UN's REDD+ framework, supporting your country's international climate commitments.</p></div>
+        <div class="get-item"><img src="./assets/ml-validated.svg" alt=""><p data-i18n="gov.item6">Every data point is processed through machine-learning CO2e models, independently validated by accredited university partners for academic and regulatory rigor.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA band — staff/admin login for the YFPCloud environment, a
+       different audience from the regional tool users above. -->
+  <section class="cta-band">
+    <div class="wrap">
+      <div class="panel">
+        <h2 data-i18n="cta.h2">YFPCloud — staff &amp; system administration</h2>
+        <p><span data-i18n="cta.p">This is where Your Footprint staff and system administrators manage the platform — not the regional CO2e tool. Looking for that instead?</span> <a href="#regions" data-i18n="cta.linkText">Choose your region above</a>.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://yfpcloud.yourfootprint.uk/login" target="_blank" data-i18n="cta.btn">Admin / YFPCloud log in</a>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <!-- Row with parent grey box -->
-        <div class="custom-grey row d-flex justify-content-center mt-5">
+  <footer>
+    <div class="wrap">
+      <div>Your Footprint Ltd. &middot; <a href="mailto:admin@yourfootprint.uk">admin@yourfootprint.uk</a></div>
+      <p class="powered-by">
+        <span data-i18n="footer.poweredBy">Powered by</span>
+        <a href="https://www.grooveinc.dk" rel="noopener" target="_blank">
+          <img alt="Groove Inc" src="./assets/groove-logo-80.png">
+        </a>
+      </p>
+    </div>
+  </footer>
 
-            <div class="custom-bg p-4 col-xxl-10 col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12">
-                <h1 class="d-flex justify-content-center" style="color: #5AA946;">Welcome to</h1>
-                <div class="col mt-3 d-flex justify-content-center">
-                    <img src="./assets/YFP Zambia.png" style="width: 200px; height: auto;">
-                </div>
-                <div class="col d-flex justify-content-center mt-3 fst-italic myriad-lighter">
-                   <span style="color: #F17515"> Sign up for the system now :- <a href="https://uk.yf-registration.dev.yourfootprint.uk/"> REGISTER HERE</a></span> <br />
-                    <!-- <p>- Click <span style="color: #F17515">here</span> to learn about CO2e statuses.</p> -->
-                </div>
-                <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 col-xxl-12 mt-3">
-                        <img style="width: 75%; display: block; margin-left: auto; margin-right: auto;"
-                            src="./assets/test.jpg"></img>
-                    </div>
-                <div class="col just-text mt-3 custom-padding">
-                    Your Footprint Ltd. is an innovative company that strives to make farming more sustainable, while maintaining profitability.
-                    We have created a Carbon (CO2e) Farming tool,
-                    compliant with the Green House Gas Protocol (GHGP) and exceeding government expectations on CO2 Modeling's. 
-                    <br><br>
-                    In addition to our farming tool,
-                    we have a built-in CO2e marketplace for the trade of carbon credits farmed by the farmer on their own land. Our goal is to make it profitable for
-                    agriculture and landowners, to plant more forest and begin farming Carbon as a resource.
-                    Company's can also use our tool to calculate their SCOPE3 CO2e footprint,
-                    and then utilize our trading platform to acquire CO2e credits from us and become certified CO2e
-                    neutral.
-                    </br>
-                    
-                     <div class="col d-flex justify-content-center mt-3 fst-italic myriad-lighter">
-                   <span style="color: #F17515"> For more information contact :- <a href="mailto:admin@yourfootprint.uk"> admin@yourfootprint.uk</a></span> <br />
-                    <!-- <p>- Click <span style="color: #F17515">here</span> to learn about CO2e statuses.</p> -->
-                </div>
-                </div>
-               
-                <div style="text-align: center;" class="col mt-5 subheadings">
-                    Visit Our Farm For Real World Data
-                </div>
-                <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 col-xxl-12 mt-3">
-                    <a href="http://www.staalbaek.dk"><img style="width: 75%; display: block; margin-left: auto; margin-right: auto;" src="./assets/staalbaeklogo.png"></img></a>
-                    </div>
-                    <div style="text-align: center;" class="col">
-                        <i class="bi bi-chevron-compact-down" style="font-size: 2rem; color: cornflowerblue;"></i>
-                    </div>
-                <div style="text-align: center;" class="col mt-5 subheadings">
-                    FARM BUSINESS OWNERS
-                </div>
-                <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 col-xxl-12 mt-3">
-                        <img style="width: 75%; display: block; margin-left: auto; margin-right: auto;"
-                            src="./assets/test2.jpg"></img>
-                    </div>
-                <div class="col just-text mt-3 d-flex justify-content-center custom-box" style="color:white">
-                    This section is for agricultural business, and environmentalists who own a farm.<br> 
-                    Looking for a way to reduce your CO2 footprint, reduce production costs and increase revenue.
-                </div>
-                <div class="col mt-3 text-center">
-                    What do <span style="color: #F17515">Farm Business owners</span>
-                    get using YourFootprint ?
-                </div>
-                <div class="col mt-3 d-flex justify-content-center">
-                    <img src="./assets/check.png" style="width: 15px; height: 15px;">
-                </div>
-                <div class="col d-flex justify-content-center mt-3 fst-italic myriad-lighter">
-                    An overview of their farms CO2e status <br />
-                    <!-- <p>- Click <span style="color: #F17515">here</span> to learn about CO2e statuses.</p> -->
-                </div>
-                <div class="col d-flex justify-content-center  mt-3">
-                    <img class="custom-img" src="./assets/weight.svg"></img>
-                </div>
-                <div class="col d-flex justify-content-center  mt-3 fst-italic myriad-lighter">
-                    CO2e reduction through our CO2e credit trading platform <br />
-                    <!-- <p>- Click <span style="color: #F17515">here</span> to learn about trading.</p> -->
-                </div>
-                <div class="col d-flex justify-content-center  mt-3">
-                    <img class="custom-img" src="./assets/shopfamilysvg.svg"></img>
-                </div>
-                <div class="col d-flex flex-column align-items-center mt-3 fst-italic myriad-lighter">
-                    Sustainability accounting for the future<br />
-                    <span style="color: #F17515">&nbsp;**This section requires a monthly subscription</span>
-                </div>
-                <div class="col d-flex justify-content-center mt-3">
-                    After taking YF Questionnaire, you can start using the benefits of the tool.
-                </div>
+  <script src="./assets/translations.js"></script>
+  <script>
+  (function(){
+    var LANGS = window.YFP_LANGS || [];
+    var DICT = window.YFP_I18N || {};
+    var DEFAULT_LANG = 'en';
+    var STORAGE_KEY = 'yfp-lang';
 
-                <!-- Company Customers -->
-                <div class="col crop mt-3">
-                <div class="col text-center subheadings" style="color:#424141">USERS</div>
-                    <img class="custom-img" src="./assets/t1.svg"></img>
-                </div>
-                
-                <div class="row d-flex justify-content-around">
-                
-                    <div class="d-flex align-items-center col-6 text-center custom-white white-boxes-double">
-                        
-                        <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 col-xxl-12 mt-0">
-                        <img style="width: 100%; display: block; margin-left: auto; margin-right: auto;"
-                            src="./assets/test3.jpg"></img>
-                            
-                    </div>
-                        <!--Agricultural business and Landowners-->
-                        
-                    </div>
-                    <div class="d-flex align-items-center col-6 text-center custom-white white-boxes-double">
-                        
-                        <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 col-xxl-12 mt-0">
-                        <img style="width: 100%; display: block; margin-left: auto; margin-right: auto;"
-                            src="./assets/test4.jpg"></img>
-                            
-                    </div>
-                        <!--Agricultural business and Landowners-->
-                        
-                    </div>
-                    <div class="d-flex align-items-center col-6 text-center custom-white white-boxes-double">
-                    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 col-xxl-12 mt-0">
-                        <img style="width: 100%; display: block; margin-left: auto; margin-right: auto;"
-                            src="./assets/test5.jpg"></img>
-                    </div>
-                        <!--SME's Small to Medium Business Enterprises -->
-                        
-                    </div>
-                </div>
-                <div class="col d-flex justify-content-center subheadings mt-5 text-center mt-2">
-                    The Consumer/ End User
-                </div>
-                <div class="col just-text mt-3 d-flex justify-content-center custom-box" style="color:white">
-                    Tired of not knowing where to look?<br>
-                    Skeptical about How & Why this is or isn't CO2e Neutral/Compensated? 
-                    Results you can trust.<br>
-                    Backed up by in-depth academic research<br>
-                    This puts accountability in your hands.
-                </div>
-                <div class="col text-center mt-3">
-                    What do <span style="color: #F17515">&nbsp;the pubilc&nbsp;</span> get using
-                    YourFootprint
-                </div>
-                <div class="col mt-3 d-flex justify-content-center">
-                    <img src="./assets/check.png" style="width: 15px; height: 15px;">
-                </div>
-                <div class="custom-padding col d-flex justify-content-center  mt-3 fst-italic myriad-lighter">
-                    Consumers can get solid information about CO2e neutral products that they
-                    buy from companies who are using YourFootprint. Plus fully transparent academic reporting on who, how and where the CO2e Credits are collected and calculated
-                </div>
-                <div class="col d-flex justify-content-center  mt-3">
-                    <img class="custom-img" src="./assets/boxy.svg"></img>
-                </div>
-                <div class="col d-flex justify-content-center  fst-italic myriad-lighter">
-                    <!-- <p>- Click <span style="color: #F17515">here</span> to learn about CO2e neutral product
-                        certification.</p><br />-->
-                    <span style="color: #F17515">**This section is FREE to use for The Consumer/End User.</span>
-                </div>
-                <div class="col d-flex justify-content-center  mt-5">
-                    <img class="custom-img" src="./assets/farmshop.svg"></img>
-                </div>
-                <div class="col subheadings d-flex justify-content-center mt-3 text-center">
-                    <br />
-                    Business Owners
-                </div>
-                <div class="col d-flex justify-content-center just-text custom-box" style="color:white;">
-                    Are you a business leader, looking for new and innovative ways to deal with your CO2?<br>
-                    Are you interested in your climate impact, as a small business.<br> Would you like to pass on the
-                    benefit of carbon reduction, to your customers? <br>Then this section is for you.
-                </div>
-                <div class="col mt-3 text-center">
-                    What do <span style="color: #F17515">&nbsp;Business Owners&nbsp;</span> get using
-                    YourFootprint ?
-                </div>
-                <div class="col d-flex justify-content-center">
-                    <img src="./assets/check.png" style="width: 15px; height: 15px;">
-                </div>
-                <div class="col d-flex justify-content-center fst-italic myriad-lighter">
-                    - Sustainability branding
-                </div>
-                <div class="col d-flex justify-content-center m-5">
-                    <img style="width: 125px; display: block; margin-left: auto; margin-right: auto;"
-                        src="./assets/comp-whole.svg"></img>
-                </div>
-                <div class="col d-flex justify-content-center fst-italic myriad-lighter">
-                    - CO2e certification
-                </div>
-                <div class="col d-flex justify-content-center m-5">
-                    <img style="width: 125px; display: block; margin-left: auto; margin-right: auto;"
-                        src="./assets/orangelogo.svg"></img>
-                </div>
-                <div class="col d-flex justify-content-center fst-italic myriad-lighter">
-                    - CO2e reduction via CO2e credit trading & compensating.
-                </div>
-                <div class="col d-flex justify-content-center m-5">
-                    <img class="custom-img" src="./assets/shopwood.svg"></img>
-                </div>
-                <div class="col d-flex justify-content-center custom-padding fst-italic myriad-lighter mt-5">
-                    After completing the questionnaire, you will be redirected to the results page, where you can see an overview of your results, 
-                    plus a step-by-step guide on how to compensate CO2e emission and how to use the trading platform.
-                </div>
-                <div class="row d-flex flex-column custom-padding">
-                    <!--
-                    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 col-xxl-12 mt-3">
-                        <img style="width: 100%; display: block; margin-left: auto; margin-right: auto;"
-                            src="./assets/screen1.png"></img>
-                    </div>
-                    -->
-                    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 col-xxl-12 mt-3">
-                        <img style="width: 100%; display: block; margin-left: auto; margin-right: auto;"
-                            src="./assets/screen2.png"></img>
-                    </div>
-                    <!--
-                    <div class=" col-sm-12 col-md-12 col-lg-12 col-xl-12 col-xxl-12 mt-3">
-                        <img style="width: 100%; display: block; margin-left: auto; margin-right: auto;"
-                            src="./assets/co2emissionsadmin.webp"></img>
-                    </div>
-                    -->
-                </div>
-                <div class="col fst-italic myriad-lighter mt-5 d-flex justify-content-center">
-                    - A tool to market your CO2e neutral status.
-                </div>
-                <div class="row d-flex flex-column custom-padding">
-                    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 col-xxl-12 mt-3">
-                        <img style="width: 100%; display: block; margin-left: auto; margin-right: auto;"
-                            src="./assets/screen1.png"></img>
-                    </div>
-                </div>
-                <div class="col fst-italic myriad-lighter mt-2 d-flex justify-content-center">
-                    <!--NOTE: THE PICTURE WILL CHANGE AND BE REPLACED WITH A REAL SPIDER DIAGRAM.-->
-                </div>
-                <div class="col fst-italic d-flex justify-content-center myriad-lighter mt-2">
-                    - Sustainability accounting for the future.<br />
-                    - Overview of your farms CO2e status.
-                </div>
-                <div class="col fst-italic d-flex justify-content-center myriad-lighter mt-5">
-                    <img class="custom-img" src="./assets/forest.svg"></img>
-                </div>
-                <div class="col subheadings text-center mt-2">
-                    <br />
-                    FOREST OWNERS
-                </div>
-                <div class="col custom-box d-flex justify-content-center just-text mt-3" style="color: white">
-                    Are you a serious industrial farmer, or do you own a substantial area of forestry.<br>
-                    Then this section is for you.<br> Using our system you can explore new opportunities and increase the
-                    value of large areas
-                    of your land.
-                </div>
-                <div class="col text-center mt-3">
-                    What does a <span style="color: #F17515">forest owner/industrial farmer</span> get using
-                    YourFootprint ?
-                </div>
-                <div class="col d-flex justify-content-center">
-                    <img src="./assets/check.png" style="width: 15px; height: 15px;">
-                </div>
-                <div class="custom-list text-center mt-5">
-                    <div class="mt-5 text-center" style="font-size: 28px;"> How does this work ? <br /></div>
-                    <div class="myriad-lighter mt-3 custom-list-font">- Sign up to our system. <br /></div>
-                    <div class="myriad-lighter mt-3 custom-list-font">- Answer the questionnaire. <br /></div>
-                    <div class="myriad-lighter mt-3 custom-list-font">- Get your overview & CO2e credits and trade them in our system.</div>
-                    <div class="myriad-lighter mt-3 custom-list-font">- Complete the questionnaire</div>
-                    <div class="myriad-lighter mt-3 custom-list-font">- Get a step by step guide on using the trading system</div>
-						  <div class="text-center myriad-lighter mt-3 custom-list-font" style="font-size:38px;  color: #F17515">         START EARNING MONEY      </div>
-						  <div class="myriad-lighter mt-3 custom-list-font"> - Sustainability accounting in line with international GHG regulations.<br /></div>
-                   
-                </div>
-                <div class="col d-flex justify-content-center mt-5">
-                    <img class="custom-img" src="./assets/trading.svg"></img>
-                </div>
-                <div class="col d-flex align-items-center flex-column fst-italic custom-padding myriad-lighter"
-                    style="color: #F17515">
-                    **YourFootprint gets a % each time you earn money from your forest / land via YourFootprint.<br />
-                    The amount depends on the size of your forest / land that is saved in our system.<br /><br />
-                    <div class="d-flex flex-column align-items-center"> **0 - 100 Hectar = %5<br />
-                        **100 - 200 Hectar = %4<br />
-                        **200 - 300 Hectar = %3<br />
-                        **300 - 400 Hectar = %2<br />
-                        **500 - + Hectar = %1
-                    </div>
-                </div>
+    var switchEl = document.getElementById('langSwitch');
+    var btn = document.getElementById('langBtn');
+    var btnFlag = document.getElementById('langBtnFlag');
+    var btnCode = document.getElementById('langBtnCode');
+    var panel = document.getElementById('langPanel');
+    var list = document.getElementById('langList');
+    var countEl = document.getElementById('langCount');
 
-                <div class="col d-flex justify-content-center mt-5">
-                    <img class="custom-img" src="./assets/company.svg"></img>
-                </div>
-                <div class="col subheadings text-center mt-5">
-                    <br />
-                    BUSINESS
-                </div>
-                <div class="col just-text custom-box d-flex justify-content-center mt-5" style="color:white">
-                    Are you a small / medium sized business, and a first mover in your sector?<br> We can provide you with a
-                    fully certified scope 3 life cycle analysis
-                    for your business! <br>Are you a national company under pressure from regulation and the financial
-                    sector to declare your CO2e
-                    activities including your upstream and downstream (SCOPE 3) in 2025/26?<br>
-                    Our solution provides piece-of-mind moving forward!
-                    
-                </div>
-                <div class="col text-center mt-3">
-                    What do <span style="color: #F17515">&nbsp;company owners&nbsp;
-                    </span> users get using YourFootprint ?
-                </div>
-                <div class="col d-flex justify-content-center">
-                    <img src="./assets/check.png" style="width: 15px; height: 15px;">
-                </div>
-                <div class="col fst-italic d-flex justify-content-center myriad-lighter mt-5">
-                    - Sustainability branding.<br />
-                    - CO2e certification.<br />
-                    - CO2e reduction via credit trading.<br />
-                    - A tool to market their CO2e neutral status.<br />
-                    - Sustainability accounting for the future.<br />
-                    <!-- </div>
-                <div style="color: #F17515;" class="col custom-padding text-center fst-italic myriad-lighter mt-5">
-                    Sign up and answer the questionnaire; And our team will send you an email with detailed information
-                    to go further.
-                </div> -->
+    if (countEl) countEl.textContent = LANGS.length + ' languages';
 
-                </div>
-						<div class="col d-flex justify-content-center m-5">
-                    <img style="width: 125px; display: block; margin-left: auto; margin-right: auto;"
-                        src="./assets/orangelogo.svg"></img>
-                	</div>
+    function renderList(activeCode){
+      list.innerHTML = '';
+      LANGS.forEach(function(lang){
+        var row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'lang-row' + (lang.code === activeCode ? ' active' : '');
+        row.setAttribute('role', 'menuitemradio');
+        row.setAttribute('aria-checked', lang.code === activeCode ? 'true' : 'false');
+        row.innerHTML =
+          '<img class="flag" src="' + lang.flagSrc + '" alt="">' +
+          '<span class="names"><span class="native">' + lang.native + '</span><span class="english">' + lang.english + '</span></span>' +
+          (lang.code === activeCode ? '<span class="active-badge">Active</span>' : '<span class="caret">→</span>');
+        row.addEventListener('click', function(){
+          setLanguage(lang.code);
+          closePanel();
+        });
+        list.appendChild(row);
+      });
+    }
 
-            </div>
+    function applyLanguage(code){
+      var dict = DICT[code] || DICT[DEFAULT_LANG] || {};
+      var fallback = DICT[DEFAULT_LANG] || {};
+      document.querySelectorAll('[data-i18n]').forEach(function(el){
+        var key = el.getAttribute('data-i18n');
+        var value = dict[key] !== undefined ? dict[key] : fallback[key];
+        if (value !== undefined) { el.textContent = value; }
+      });
+      var lang = null;
+      for (var i = 0; i < LANGS.length; i++) { if (LANGS[i].code === code) { lang = LANGS[i]; break; } }
+      if (!lang) lang = LANGS[0];
+      if (lang) {
+        btnFlag.src = lang.flagSrc;
+        btnCode.textContent = lang.code.toUpperCase();
+      }
+      document.documentElement.lang = code;
+      document.documentElement.dir = (lang && lang.rtl) ? 'rtl' : 'ltr';
+      renderList(code);
+    }
 
-        </div>
+    function setLanguage(code){
+      try { localStorage.setItem(STORAGE_KEY, code); } catch (e) {}
+      applyLanguage(code);
+    }
 
+    function openPanel(){ switchEl.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+    function closePanel(){ switchEl.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
 
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"
-            integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3"
-            crossorigin="anonymous"></script>
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      if (switchEl.classList.contains('open')) { closePanel(); } else { openPanel(); }
+    });
+    document.addEventListener('click', function(e){
+      if (!switchEl.contains(e.target)) { closePanel(); }
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') { closePanel(); }
+    });
+
+    var saved = DEFAULT_LANG;
+    try {
+      var stored = localStorage.getItem(STORAGE_KEY);
+      if (stored && DICT[stored]) { saved = stored; }
+    } catch (e) {}
+    applyLanguage(saved);
+  })();
+  </script>
+
 </body>
-
 </html>
